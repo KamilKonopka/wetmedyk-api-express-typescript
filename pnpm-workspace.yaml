@@ -1,6 +1,7 @@
 allowBuilds:
   aws-sdk: true
   cpu-features: true
+  protobufjs: true
   snyk: true
   ssh2: true
   yarn: true
