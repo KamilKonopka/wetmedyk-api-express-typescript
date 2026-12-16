@@ -1,52 +1,56 @@
-import { Controller } from "./Controller";
-import { Request, Response } from "express";
+import type { Controller } from "./Controller";
+import type { Request, Response } from "express";
 import { getManager } from "typeorm";
 import { Location } from "../entities/Location";
 
 export class LocationController implements Controller {
-    async getAll(request: Request, response: Response) {
-        const locationRepository = getManager().getRepository(Location)
-        const locations = await locationRepository.find();
-        response.send(locations);
+  async getAll(request: Request, response: Response) {
+    const locationRepository = getManager().getRepository(Location);
+    const locations = await locationRepository.find();
+    response.send(locations);
+  }
+
+  async getById(request: Request, response: Response) {
+    const locationRepository = getManager().getRepository(Location);
+    const location = await locationRepository.findOne({
+      where: { id: Number(request.params.id) },
+    });
+
+    if (!location) {
+      response.status(404);
+      response.end();
+      return;
     }
 
-    async getById(request: Request, response: Response) {
-        const locationRepository = getManager().getRepository(Location);
-        const location = await locationRepository.findOne(request.params.id);
+    response.send(location);
+  }
 
-        if (!location) {
-            response.status(404);
-            response.end();
-            return;
-        }
+  async post(request: Request, response: Response) {
+    const locationsRepository = getManager().getRepository(Location);
+    const newLocation = locationsRepository.create(request.body);
 
-        response.send(location);
-    }
+    await locationsRepository.save(newLocation);
 
-    async post(request: Request, response: Response) {
-        const locationsRepository = getManager().getRepository(Location);
-        const newLocation = locationsRepository.create(request.body);
+    response.send(newLocation);
+  }
 
-        await locationsRepository.save(newLocation);
+  async putById(request: Request, response: Response) {
+    const locationsRepository = getManager().getRepository(Location);
+    const location = await locationsRepository.findOne({
+      where: { id: Number(request.params.id) },
+    });
 
-        response.send(newLocation);
-    }
+    locationsRepository.merge(location, request.body);
 
-    async putById(request: Request, response: Response) {
-        const locationsRepository = getManager().getRepository(Location);
-        const location = await locationsRepository.findOne(request.params.id);
+    const result = await locationsRepository.save(location);
 
-        locationsRepository.merge(location, request.body);
+    response.status(200).send(result);
+  }
 
-        const result = await locationsRepository.save(location);
+  async deleteById(request: Request, response: Response) {
+    const locationsRepository = getManager().getRepository(Location);
+    const deleteLocation = await locationsRepository.delete({ id: Number(request.params.id) });
 
-        response.status(200).send(result);
-    }
-
-    async deleteById(request: Request, response: Response) {
-        const locationsRepository = getManager().getRepository(Location);
-        const deleteLocation = await locationsRepository.delete(request.params.id);
-
-        response.send(deleteLocation);
-    }
+    response.send(deleteLocation);
+  }
 }
