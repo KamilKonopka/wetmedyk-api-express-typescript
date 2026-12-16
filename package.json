@@ -1,4 +1,7 @@
 {
+  "engines": {
+    "node": "22.22.0"
+  },
   "name": "wetmedyk-api",
   "version": "1.0.0",
   "description": "",
@@ -24,14 +27,15 @@
     "@babel/code-frame": "8.1.8",
     "@babel/core": "8.1.8",
     "@babel/generator": "8.1.8",
-    "@babel/parser": "8.1.8",
     "@babel/helper-string-parser": "8.1.8",
+    "@babel/parser": "8.1.8",
     "@babel/preset-env": "^8.1.4",
     "@babel/traverse": "8.1.8",
     "@heroku/buildpack-registry": "^1.1.2",
     "@types/multer": "^1.4.13",
     "aws-sdk": "^2.1693.0",
     "bcryptjs": "^2.4.3",
+    "body-parser": "^2.4.0",
     "config": "^3.3.12",
     "connect-busboy": "^1.0.0",
     "cors": "^2.8.6",
@@ -59,6 +63,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/bcryptjs": "^2.4.6",
+    "@types/body-parser": "^2.2.0",
     "@types/config": "^3.3.5",
     "@types/connect-busboy": "^0.0.2",
     "@types/cors": "^2.8.19",
