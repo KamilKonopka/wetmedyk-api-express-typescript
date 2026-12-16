@@ -5,3 +5,4 @@ allowBuilds:
   snyk: true
   ssh2: true
   yarn: true
+minimumReleaseAge: 0
