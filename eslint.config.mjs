@@ -1,6 +1,7 @@
 import js from "@eslint/js";
-import tseslint from "typescript-eslint";
+import tsEslint from "typescript-eslint";
 import globals from "globals";
+import prettier from "eslint-config-prettier";
 
 export default [
     {
@@ -13,8 +14,7 @@ export default [
     },
 
     js.configs.recommended,
-
-    ...tseslint.configs.recommended,
+    ...tsEslint.configs.recommended,
 
     {
         files: ["**/*.ts"],
@@ -52,5 +52,6 @@ export default [
             "semi": ["error", "always"],
             "quotes": ["error", "double"]
         }
-    }
+    },
+    prettier,
 ];

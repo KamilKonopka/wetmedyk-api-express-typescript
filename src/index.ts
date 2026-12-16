@@ -29,29 +29,33 @@ app.use(bodyParser.json());
 app.use(busboy());
 
 createConnection().then(async () => {
-    AppRoutes.forEach((route) => {
-        // @ts-ignore
-        // tslint:disable-next-line:ban-types
-        app[route.method](route.path, route.requireJwt ? requireJwtMiddleware : cors(), (request: Request, response: Response, next: Function) => {
-
-                route.action(request, response)
-                .then(() => next)
-                .catch(err => next(err));
-        });
-    });
+  AppRoutes.forEach((route) => {
+    // @ts-ignore
+    // tslint:disable-next-line:ban-types
+    app[route.method](
+      route.path,
+      route.requireJwt ? requireJwtMiddleware : cors(),
+      (request: Request, response: Response, next: Function) => {
+        route
+          .action(request, response)
+          .then(() => next)
+          .catch((err) => next(err));
+      },
+    );
+  });
 });
 
 if (app.get("env") === "development") {
-    app.use(morgan("tiny"));
-    console.log("Morgan enabled...");
+  app.use(morgan("tiny"));
+  console.log("Morgan enabled...");
 }
 
 app.get("/", (req: Request, res: Response) => {
-    res.send("WetMedyk Rest API");
+  res.send("WetMedyk Rest API");
 });
 
 console.log(`${config.get("name")}: in ${_.startCase(env.get("NODE_ENV").asString())}`);
 
 app.listen(port, () => {
-    console.log(`Listening to port ${port}`);
+  console.log(`Listening to port ${port}`);
 });

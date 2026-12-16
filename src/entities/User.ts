@@ -3,12 +3,11 @@ import type { IUser } from "../models/user.model";
 
 @Entity()
 export class User implements IUser {
-    @PrimaryGeneratedColumn() id: number;
+  @PrimaryGeneratedColumn() id: number;
 
-    @Column() userName: string;
+  @Column() userName: string;
 
-    @Column() password: string;
+  @Column() password: string;
 
-    @Column() dateCreated: string;
-
+  @Column() dateCreated: string;
 }

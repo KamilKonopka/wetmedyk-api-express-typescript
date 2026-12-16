@@ -1,6 +1,6 @@
 export interface IUser {
-    id: number;
-    dateCreated: string;
-    userName: string;
-    password: string;
+  id: number;
+  dateCreated: string;
+  userName: string;
+  password: string;
 }
