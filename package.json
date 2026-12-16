@@ -21,8 +21,13 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@babel/code-frame": "7.29.20",
     "@babel/core": "7.29.6",
+    "@babel/generator": "7.29.20",
+    "@babel/parser": "7.29.20",
+    "@babel/helper-string-parser": "7.29.20",
     "@babel/preset-env": "^7.29.20",
+    "@babel/traverse": "7.29.20",
     "@heroku/buildpack-registry": "^1.1.2",
     "@types/multer": "^1.4.13",
     "aws-sdk": "^2.1693.0",
