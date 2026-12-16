@@ -1,19 +1,19 @@
-import nodemailer from 'nodemailer';
-import MailGen from 'mailgen';
-import env from 'env-var';
+import nodemailer from "nodemailer";
+import MailGen from "mailgen";
+import env from "env-var";
 
 export class EmailSender {
-    sender: string = env.get('MAIL_ADDRESS').required().asString();
+    sender: string = env.get("MAIL_ADDRESS").required().asString();
 
     private transporter = nodemailer.createTransport(this.getConfig());
 
     private mailGenerator = new MailGen({
-        theme: 'default',
+        theme: "default",
         product: {
-            name: 'WetMedyk',
-            link: 'http://www.wetmedyk.pl',
+            name: "WetMedyk",
+            link: "http://www.wetmedyk.pl",
         }
-    })
+    });
 
     async sendEmail(email: string, subject: string) {
         const emailBody = await this.mailGenerator.generate({ body: { name: email } });
@@ -31,14 +31,14 @@ export class EmailSender {
 
     getConfig() {
         return {
-            host: env.get('MAIL_SMTP_SERVER').required().asString(),
-            service: 'WetMedyk',
+            host: env.get("MAIL_SMTP_SERVER").required().asString(),
+            service: "WetMedyk",
             secure: true,
-            port: Number.parseFloat(env.get('MAIL_SMTP_PORT').required().asString()),
+            port: Number.parseFloat(env.get("MAIL_SMTP_PORT").required().asString()),
             auth: {
                 user: this.sender,
-                pass: env.get('MAIL_PASSWORD').required().asString(),
+                pass: env.get("MAIL_PASSWORD").required().asString(),
             }
-        }
+        };
     }
 }

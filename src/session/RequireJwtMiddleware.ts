@@ -1,5 +1,5 @@
-import { NextFunction, Request, Response } from "express";
-import { DecodeResult, ExpirationStatus, Session } from "../models/session.model";
+import type { NextFunction, Request, Response } from "express";
+import type { DecodeResult, ExpirationStatus, Session } from "../models/session.model";
 import { decodeSession } from "./DecodeSession";
 import { checkExpirationDate } from "./CheckExpirationStatus";
 import { encodeSession } from "./EncodeSession";
@@ -14,7 +14,7 @@ export const requireJwtMiddleware = async (req: Request, res: Response, next: Ne
 
     const requestHeader = "Authorization";
     const responseHeader = "X-Renewed-JWT-Token";
-    const [bearer, tokenJWT] = req.header(requestHeader).split(' ');
+    const [, tokenJWT] = req.header(requestHeader).split(" ");
 
     if (!tokenJWT) {
         unauthorized(`Required ${requestHeader} header not found`);
@@ -23,7 +23,7 @@ export const requireJwtMiddleware = async (req: Request, res: Response, next: Ne
 
     const decodedSession: DecodeResult = decodeSession(SECRET_KEY, tokenJWT);
 
-    if (decodedSession.type === 'integrity-error' || decodedSession.type === 'invalid-token') {
+    if (decodedSession.type === "integrity-error" || decodedSession.type === "invalid-token") {
         unauthorized(`Failed to decode or validate authorization token. Reason: ${decodedSession.type}`);
         return;
     }
@@ -33,25 +33,25 @@ export const requireJwtMiddleware = async (req: Request, res: Response, next: Ne
     let session: Session;
 
     switch (expiration) {
-        case 'expired':
-            unauthorized(`Authorization token has expired. Please create a new authorization token.`);
+        case "expired":
+            unauthorized("Authorization token has expired. Please create a new authorization token.");
             return;
-        case 'grace':
+        case "grace":
             const {token, expires, issued} = encodeSession(SECRET_KEY, decodedSession.session);
             session = {
                 ...decodedSession.session,
                 expires,
                 issued,
-            }
+            };
             res.setHeader(responseHeader, token);
             break;
-        case 'active':
+        case "active":
             session = decodedSession.session;
 
             res.locals = {
                 ...res.locals,
                 session,
-            }
+            };
     }
     next();
-}
+};

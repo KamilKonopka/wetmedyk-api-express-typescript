@@ -1,4 +1,4 @@
-import { INewsletter } from "../models/newsletter.model";
+import type { INewsletter } from "../models/newsletter.model";
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()

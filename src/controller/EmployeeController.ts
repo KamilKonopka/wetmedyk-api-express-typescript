@@ -1,7 +1,7 @@
 import { getManager } from "typeorm";
 import { Employee } from "../entities/Employee";
-import { Request, Response } from "express";
-import { Controller } from "./Controller";
+import type { Request, Response } from "express";
+import type { Controller } from "./Controller";
 
 export class EmployeeController implements Controller {
     async getAll(request: Request, response: Response) {
@@ -12,7 +12,7 @@ export class EmployeeController implements Controller {
 
     async getById(request: Request, response: Response) {
         const repository = getManager().getRepository(Employee);
-        const employee = await repository.findOne(request.params.id);
+        const employee = await repository.findOne({ where: { id: Number(request.params.id) } });
 
         if (!employee) {
             response.status(404);
@@ -33,7 +33,7 @@ export class EmployeeController implements Controller {
 
     async putById(request: Request, response: Response) {
         const repository = getManager().getRepository(Employee);
-        const employee = await repository.findOne(request.params.id);
+        const employee = await repository.findOne({ where: { id: Number(request.params.id) } });
         repository.merge(employee, request.body);
         const result = await repository.save(employee);
         response.send(result);
@@ -41,7 +41,7 @@ export class EmployeeController implements Controller {
 
     async deleteById(request: Request, response: Response) {
         const repository = getManager().getRepository(Employee);
-        const deleteItem = await repository.delete(request.params.id);
+        const deleteItem = await repository.delete({ id: Number(request.params.id) });
         response.send(deleteItem);
     }
 }

@@ -1,34 +1,34 @@
-import express from 'express';
-import dotenv from 'dotenv';
-import config from 'config';
-import bodyParser from 'body-parser';
-import cors from 'cors';
-import helmet from 'helmet';
-import morgan from 'morgan';
-import * as _ from 'lodash';
+import express from "express";
+import dotenv from "dotenv";
+import config from "config";
+import bodyParser from "body-parser";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+import * as _ from "lodash";
 import { AppRoutes } from "./routes.js";
 import { createConnection } from "typeorm";
-import { Response, Request } from "express";
+import type { Response, Request } from "express";
 import { requireJwtMiddleware } from "./session/RequireJwtMiddleware";
-import env from 'env-var';
-import busboy from 'connect-busboy';
+import env from "env-var";
+import busboy from "connect-busboy";
 
 dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 8080;
-export const imagePath = 'public/images';
-export const SECRET_KEY = env.get('SECRET_KEY').required().asString();
+export const imagePath = "public/images";
+export const SECRET_KEY = env.get("SECRET_KEY").required().asString();
 
 app.use(cors());
 app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static('public'));
+app.use(express.static("public"));
 app.use(bodyParser.json());
 app.use(busboy());
 
-createConnection().then(async connection => {
+createConnection().then(async () => {
     AppRoutes.forEach((route) => {
         // @ts-ignore
         // tslint:disable-next-line:ban-types
@@ -41,16 +41,16 @@ createConnection().then(async connection => {
     });
 });
 
-if (app.get('env') === 'development') {
-    app.use(morgan('tiny'));
-    console.log('Morgan enabled...');
+if (app.get("env") === "development") {
+    app.use(morgan("tiny"));
+    console.log("Morgan enabled...");
 }
 
-app.get('/', (req: Request, res: Response) => {
-    res.send('WetMedyk Rest API');
+app.get("/", (req: Request, res: Response) => {
+    res.send("WetMedyk Rest API");
 });
 
-console.log(`${config.get('name')}: in ${_.startCase(env.get('NODE_ENV').asString())}`);
+console.log(`${config.get("name")}: in ${_.startCase(env.get("NODE_ENV").asString())}`);
 
 app.listen(port, () => {
     console.log(`Listening to port ${port}`);

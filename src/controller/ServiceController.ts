@@ -1,5 +1,5 @@
-import {Controller} from "./Controller";
-import {Request, Response} from "express";
+import type {Controller} from "./Controller";
+import type {Request, Response} from "express";
 import {getManager} from "typeorm";
 import {Service} from "../entities/Service";
 
@@ -13,7 +13,7 @@ export class ServiceController implements Controller {
 
     async getById(request: Request, response: Response) {
         const repository = getManager().getRepository(Service);
-        const service = await repository.findOne(request.params.id);
+        const service = await repository.findOne({ where: { id: Number(request.params.id) } });
 
         if (!service) {
             response.status(404);
@@ -34,7 +34,7 @@ export class ServiceController implements Controller {
 
     async putById(request: Request, response: Response) {
         const repository = getManager().getRepository(Service);
-        const service = await repository.findOne(request.params.id);
+        const service = await repository.findOne({ where: { id: Number(request.params.id) } });
         repository.merge(service, request.body);
 
         const result = await repository.save(service);
@@ -43,7 +43,7 @@ export class ServiceController implements Controller {
 
     async deleteById(request: Request, response: Response) {
         const repository = getManager().getRepository(Service);
-        const deleteItem = await repository.delete(request.params.id);
+        const deleteItem = await repository.delete({ id: Number(request.params.id) });
 
         response.send(deleteItem);
     }

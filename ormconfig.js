@@ -1,6 +1,6 @@
-const env = require("env-var");
+import env from "env-var";
 
-module.exports = {
+export default {
   "type": "postgres",
   "host": env.get('DB_HOSTNAME').required().asString(),
   "port": env.get('DB_PORT').required().asPortNumber(),

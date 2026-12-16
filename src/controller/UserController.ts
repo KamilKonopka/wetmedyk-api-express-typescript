@@ -1,5 +1,5 @@
-import { Controller } from "./Controller";
-import { Request, Response } from "express";
+import type { Controller } from "./Controller";
+import type { Request, Response } from "express";
 import { getManager } from "typeorm";
 import { User } from "../entities/User";
 import bcrypt from "bcryptjs";
@@ -10,7 +10,7 @@ export class UserController implements Controller {
         const dbUser = await repository.findOne({where: {userName: req.body.userName}});
 
         if (dbUser) {
-            res.status(400).send({message: 'user already exists'});
+            res.status(400).send({message: "user already exists"});
         } else {
             const saltRounds = 8;
             const hash = await bcrypt.hashSync(req.body.password, saltRounds);
@@ -36,14 +36,14 @@ export class UserController implements Controller {
 
     async getById(req: Request, res: Response) {
         const repository = getManager().getRepository(User);
-        const user = await repository.findOne(req.body.id);
+        const user = await repository.findOne({ where: { id: Number(req.params.id) } });
 
         res.status(200).send(user);
     }
 
     async deleteById(req: Request, res: Response) {
         const repository = getManager().getRepository(User);
-        const user = await repository.findOne({ where: { id: req.params.id } });
+        const user = await repository.findOne({ where: { id: Number(req.params.id) } });
 
         await repository.delete(user);
 
@@ -52,7 +52,7 @@ export class UserController implements Controller {
 
     async putById(req: Request, res: Response) {
         const repository = getManager().getRepository(User);
-        const user = await repository.findOne(req.params.id);
+        const user = await repository.findOne({ where: { id: Number(req.params.id) } });
         repository.merge(user, req.body);
 
         await repository.save(user);

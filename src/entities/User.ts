@@ -1,5 +1,5 @@
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
-import { IUser } from "../models/user.model";
+import type { IUser } from "../models/user.model";
 
 @Entity()
 export class User implements IUser {

@@ -1,5 +1,5 @@
-import { Controller } from "./Controller";
-import { Request, Response } from "express";
+import type { Controller } from "./Controller";
+import type { Request, Response } from "express";
 import { getManager } from "typeorm";
 import { Newsletter } from "../entities/Newsletter";
 import { EmailSender } from "../emails/EmailSender";
@@ -14,7 +14,7 @@ export class NewsletterController implements Controller {
             await repository.save(newNewsletter);
 
             const emailController = new EmailSender();
-            await emailController.sendEmail(req.body.email, 'Successful Newsletter Subscription');
+            await emailController.sendEmail(req.body.email, "Successful Newsletter Subscription");
 
             return res.status(200).send({message: `Email address: ${req.body.email} has been successfully added to database.`, status: 200});
         } else {

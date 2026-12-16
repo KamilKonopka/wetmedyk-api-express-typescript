@@ -1,7 +1,7 @@
-import { IPost } from "../models/post.model";
+import type { IPost } from "../models/post.model";
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
-@Entity({ name: 'posts' })
+@Entity({ name: "posts" })
 export class Post implements IPost {
     @PrimaryGeneratedColumn() id: number;
 

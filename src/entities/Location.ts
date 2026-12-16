@@ -1,4 +1,4 @@
-import { ILocation } from "../models/location.model";
+import type { ILocation } from "../models/location.model";
 import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()

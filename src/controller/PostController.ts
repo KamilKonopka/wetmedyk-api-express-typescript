@@ -1,5 +1,6 @@
-import { Request, Response } from "express";
-import { getManager, Repository } from "typeorm";
+import type { Request, Response } from "express";
+import type { Repository } from "typeorm";
+import { getManager } from "typeorm";
 import { Post } from "../entities/Post";
 
 export class PostController {
@@ -12,7 +13,7 @@ export class PostController {
 
     async getById(request: Request, response: Response) {
         const repository: Repository<Post> = getManager().getRepository(Post);
-        const post = await repository.findOne(request.params.id);
+        const post = await repository.findOne({ where: { id: Number(request.params.id) } });
 
         if (!post) {
             response.status(404);
@@ -33,7 +34,7 @@ export class PostController {
 
     async putById(request: Request, response: Response) {
         const repository: Repository<Post> = getManager().getRepository(Post);
-        const post = await repository.findOne(request.params.id);
+        const post = await repository.findOne({ where: { id: Number(request.params.id) } });
 
         repository.merge(post, request.body);
         const result = await repository.save(post);
@@ -42,7 +43,7 @@ export class PostController {
 
     async deleteById(request: Request, response: Response) {
         const repository: Repository<Post> = getManager().getRepository(Post);
-        const deletePost = await repository.delete(request.params.id);
+        const deletePost = await repository.delete({ id: Number(request.params.id) });
         response.send(deletePost);
     }
 }
